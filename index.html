@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom right, #ffb6c1, #ffe4e1);
+    color: #800020;
+    text-align: center;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+  .hidden {
+    display: none;
+  }
+  input {
+    padding: 5px;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  .container {
+    max-width: 500px;
+    margin: auto;
+    background-color: #fff0f5;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+  }
+  .photos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .photos img {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 150px;
+    height: auto;
+  }
+  .heart {
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    position: fixed;
+    top: 0;
+    transform: rotate(45deg);
+    z-index: 9999;
+    animation: floatUp 4s linear infinite;
+  }
+  .heart::before, .heart::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+  }
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+  .heart::after {
+    left: 10px;
+    top: 0;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(0) rotate(45deg); opacity: 1;}
+    100% {transform: translateY(-600px) rotate(45deg); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- First Page -->
+<div class="container" id="page1">
+  <h1>💖 Happy Valentine's Day! 💖</h1>
+  <div class="photos">
+    <img src="pot.jpg" alt="pot">
+  </div>
+  <p>Hi potty, maze u</p>
+  <button id="startBtn">Next</button>
+</div>
+
+<!-- Second Page -->
+<div class="container hidden" id="page2">
+  <div class="photos">
+    <img src="pot2.jpg" alt="pot">
+  </div>
+  <p>Ano oras asta klase mo sa 14 pot?</p>
+  <input type="text" id="reply2" placeholder="Type your answer here">
+  <button onclick="goToPage3()">Submit</button>
+</div>
+
+<!-- Third Page -->
+<div class="container hidden" id="page3">
+  <div class="photos">
+    <img src="potty.jpg" alt="potty">
+  </div>
+  <p>hi potty,
+Hi! I just wanted to tell you… you make me really happy whenever we’re together. 
+I’ve been thinking a lot, and I realized… I’d really like you to be my Valentine. 💖
+You’re super special to me, and I hope we can share this Valentine’s Day together. 🌹
+Maze u, always. ❤️</p>
+  <button onclick="finishPage('sure uy')">sure uy</button>
+  <button onclick="finishPage('sige')">Sige</button>
+  <button id="trickBtn">hahahah gga</button> <!-- Trick Button -->
+</div>
+
+<!-- Finish Page -->
+<div class="container hidden" id="finish">
+  <h2>🎉 yayyyy hhahahahah 🎉</h2>
+  <p>❤️ seee u pottyy ❤️</p>
+</div>
+
+<script>
+  // Page navigation
+  const startBtn = document.getElementById('startBtn');
+  const page2 = document.getElementById('page2');
+  const page3 = document.getElementById('page3');
+  const finish = document.getElementById('finish');
+
+  startBtn.addEventListener('click', () => {
+    document.getElementById('page1').classList.add('hidden');
+    page2.classList.remove('hidden');
+  });
+
+  function goToPage3() {
+    page2.classList.add('hidden');
+    page3.classList.remove('hidden');
+  }
+
+  function finishPage(answer) {
+    page3.classList.add('hidden');
+    finish.classList.remove('hidden');
+  }
+
+  // Trick button moves fast and dodgy
+   const trickBtn = document.getElementById('trickBtn');
+
+  trickBtn.addEventListener('mousemove', () => {
+    // Get window size
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+
+    // Get button size
+    const btnWidth = trickBtn.offsetWidth;
+    const btnHeight = trickBtn.offsetHeight;
+
+    // Random position but keep it inside screen
+    const x = Math.random() * (windowWidth - btnWidth - 20);  // 20px margin
+    const y = Math.random() * (windowHeight - btnHeight - 20);
+
+    trickBtn.style.position = 'absolute';
+    trickBtn.style.left = x + 'px';
+    trickBtn.style.top = y + 'px';
+  });
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+    heart.style.width = 10 + Math.random() * 20 + 'px';
+    heart.style.height = heart.style.width;
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      document.body.removeChild(heart);
+    }, 4000);
+  }
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
